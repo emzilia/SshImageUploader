@@ -13,11 +13,18 @@ public partial class MainWindow : Window
 
 	private async void OnBrowse_Clicked(object? sender, RoutedEventArgs args)
 	{
-		var file = await this.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions {Title = "Select an Image", AllowMultiple = false});
+		var file = await this.StorageProvider.OpenFilePickerAsync
+			(
+				new FilePickerOpenOptions
+				{
+					Title = "Select an Image", AllowMultiple = false,
+					FileTypeFilter = new[] {FilePickerFileTypes.ImageAll}
+				}
+			);
 
 		if (file.Count == 1) {
-			var path = file[0].Path;
-			FilePicker.Text = path.ToString();
+			var path = file[0].Path.AbsolutePath;
+			FilePathBox.Text = path;
 		}
 		
 	}
