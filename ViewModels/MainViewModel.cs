@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Avalonia.Threading;
+using System.Threading.Tasks;
 using System;
 using SshImageUploader.Services;
 
@@ -29,6 +30,9 @@ public partial class MainViewModel : ViewModelBase
         _timer = new DispatcherTimer(
             TimeSpan.FromSeconds(5), DispatcherPriority.Normal, CheckServerTick
         );
+
+        // hacky workaround to not have to wait for the timer to tick first
+        Task.Run(async () => { ServerOnline = await httpClient.CheckServerAvailability(); });
     }
 
     public async void CheckServerTick(object? sender, EventArgs e)
