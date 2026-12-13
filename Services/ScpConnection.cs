@@ -7,10 +7,14 @@ public class ScpConnection
 {
     private ScpClient _client;
 
-    public ScpConnection()
+    private string _configDirPath;
+
+    public ScpConnection(Config config)
     {
         // These values will be filled from a json config
-        _client = new("", "", RemotePathTransformation.None, new PrivateKeyFile(""));
+        _client = new(config.Server, config.User, RemotePathTransformation.None, new PrivateKeyFile(config.KeyPath));
+
+        _configDirPath = config.DirPath;
     }
 
     public void UploadImage(string imagePath)
@@ -18,7 +22,7 @@ public class ScpConnection
         var file = File.Open(imagePath, FileMode.Open);
 
         _client.Connect();
-        _client.Upload(file, $"/var/www/images/{Path.GetFileName(file.Name)}");
+        _client.Upload(file, $"{_configDirPath}{Path.GetFileName(file.Name)}");
         _client.Disconnect();
     }
 }
