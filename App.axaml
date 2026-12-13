@@ -4,10 +4,6 @@
              xmlns:local="using:SshImageUploader"
              RequestedThemeVariant="Dark">
 
-    <Application.DataTemplates>
-        <local:ViewLocator />
-    </Application.DataTemplates>
-
     <Application.Styles>
         <Fluent2Theme />
     </Application.Styles>
